@@ -21,7 +21,7 @@ A static website for Apple fans that records each iPhone's launch starting price
 
 The repository includes:
 
-- `.github/workflows/apple-price-watch.yml` checks every 6 hours and can also be started manually from the Actions tab.
+- `.github/workflows/apple-price-watch.yml` checks once daily at **02:23 UTC / 10:23 Hong Kong time** and can also be started manually from the Actions tab.
 - `scripts/check-apple-prices.mjs` reads the official Apple US, Hong Kong and China `Buy iPhone` pages, plus each product page, and compares price, starting capacity, lineup and launch labels with the stored baseline.
 
 When a **new model** is found with official US, Hong Kong and China prices plus starting capacity, the workflow appends it to `data.js`, commits the verified data and lets GitHub Pages publish the update.
@@ -42,7 +42,7 @@ The monitoring state is stored in `monitor/apple-price-state.json`; the latest n
 | `CREDITS.md` | Image sources, authors and licenses |
 | `scripts/check-apple-prices.mjs` | Official Apple page monitor and update writer |
 | `monitor/apple-price-state.json` | Baseline used to detect meaningful changes |
-| `.github/workflows/apple-price-watch.yml` | Six-hour check, change-only sync and notification |
+| `.github/workflows/apple-price-watch.yml` | Daily check, change-only sync and notification |
 | `編輯說明.md` | Editing and maintenance guide (Traditional Chinese) |
 
 ## How to Preview
@@ -103,7 +103,7 @@ Free to use for personal reference.
 
 ## Apple 價格自動監測
 
-- `.github/workflows/apple-price-watch.yml` 每 6 小時檢查一次，也可在 GitHub Actions 頁面手動啟動。
+- `.github/workflows/apple-price-watch.yml` 每天 **UTC 02:23／香港時間 10:23** 檢查一次，也可在 GitHub Actions 頁面手動啟動。
 - `scripts/check-apple-prices.mjs` 會讀取 Apple 官方美國、香港與中國大陸 `Buy iPhone` 頁面及各機型購買頁，比對價格、起始容量、陣容與新機標籤。
 - 發現**新機型**且三地價格與起始容量都可從官方頁面確認時，會自動寫入 `data.js`、提交到 GitHub，GitHub Pages 隨後發布新版本。
 - 既有機型若價格、容量或陣容狀態改變，會提交監測狀態並開啟 GitHub Issue 通知；**不會用後來零售價或促銷價改寫歷史首發價**。
@@ -121,7 +121,7 @@ Free to use for personal reference.
 | `CREDITS.md` | 圖片來源、作者與授權資訊 |
 | `scripts/check-apple-prices.mjs` | Apple 官方頁面監測與自動更新程式 |
 | `monitor/apple-price-state.json` | 判斷實質變動的基準資料 |
-| `.github/workflows/apple-price-watch.yml` | 每 6 小時檢查、僅在官網有變動時同步及通知 |
+| `.github/workflows/apple-price-watch.yml` | 每日檢查、僅在官網有變動時同步及通知 |
 | `編輯說明.md` | 編輯與維護教學（繁體中文） |
 
 ## 如何預覽

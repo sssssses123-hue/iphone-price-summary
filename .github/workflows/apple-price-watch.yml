@@ -3,9 +3,10 @@ name: Apple iPhone Price Auto Sync
 on:
   workflow_dispatch:
   schedule:
-    # Check every 6 hours. A commit is created only when Apple's official
+    # Check once daily at 02:23 UTC / 10:23 in Hong Kong.
+    # A commit is created only when Apple's official
     # US, Hong Kong or China store shows a meaningful lineup/price change.
-    - cron: "23 */6 * * *"
+    - cron: "23 2 * * *"
 
 permissions:
   contents: write

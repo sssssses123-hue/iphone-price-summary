@@ -1,12 +1,12 @@
-# iPhone Price Archive (2013–2026)
+# iPhone Price Archive (2013 onward)
 
 🌐 **Live site:** https://sssssses123-hue.github.io/iphone-price-summary/
 
-A static website for Apple fans that records the launch starting price of each iPhone from **2013 to 2026**, together with a price-trend chart, key milestones and buying advice.
+A static website for Apple fans that records each iPhone's launch starting price from **2013 onward**, with comparisons for the **United States, Hong Kong and mainland China**, a price-trend chart, key milestones and buying advice. The displayed end year rolls forward with the calendar year.
 
 ## Features
 
-- Year-by-year launch prices (US$ MSRP + China mainland CNY reference)
+- Year-by-year launch prices (US MSRP, Hong Kong MSRP and mainland China reference)
 - "Cheapest new iPhone each year" trend chart (SVG, generated in the browser)
 - Key milestone timeline
 - Buying advice for different needs and budgets
@@ -15,20 +15,20 @@ A static website for Apple fans that records the launch starting price of each i
 - Interactive 50-model explorer with search, year filters, sorting, detail modals and side-by-side comparison
 - Credited real product images for every iPhone model, with Plus/Max size variants and traceable source pages
 - Immersive Apple Park hero, product/people story wall and light/dark themes
-- Automated checks against Apple's official US and China store pages
+- Automated checks against Apple's official US, Hong Kong and China store pages
 
 ## Automated Apple price monitoring
 
 The repository includes:
 
-- `.github/workflows/apple-price-watch.yml` runs daily at **02:23 UTC / 10:23 Asia–Shanghai** and can also be started manually from the Actions tab.
-- `scripts/check-apple-prices.mjs` reads the official Apple US and China `Buy iPhone` pages, plus each product page, and compares price, starting capacity, lineup and launch labels with the stored baseline.
+- `.github/workflows/apple-price-watch.yml` checks every 6 hours and can also be started manually from the Actions tab.
+- `scripts/check-apple-prices.mjs` reads the official Apple US, Hong Kong and China `Buy iPhone` pages, plus each product page, and compares price, starting capacity, lineup and launch labels with the stored baseline.
 
-When a **new model** is found with an official US price, China price and starting capacity, the workflow appends it to `data.js`, commits the verified data and lets GitHub Pages publish the update.
+When a **new model** is found with official US, Hong Kong and China prices plus starting capacity, the workflow appends it to `data.js`, commits the verified data and lets GitHub Pages publish the update.
 
-When an **existing model** changes price, capacity or lineup status, the workflow commits the monitoring state and opens a GitHub Issue. Historical launch prices are deliberately not overwritten by later retail prices or promotions.
+When an **existing model** changes price, capacity or lineup status, the workflow commits the monitoring state and opens a GitHub Issue. Historical launch prices are deliberately not overwritten by later retail prices or promotions. If no meaningful Apple change is found, no commit is created.
 
-The monitoring state is stored in monitor/apple-price-state.json; the latest notified change is written to monitor/latest-report.md. A small monitor/heartbeat.json file is refreshed every 30 days so GitHub does not disable the schedule during long periods with no new iPhone launch.
+The monitoring state is stored in `monitor/apple-price-state.json`; the latest notified change is written to `monitor/latest-report.md`.
 
 ## File Structure
 
@@ -42,8 +42,7 @@ The monitoring state is stored in monitor/apple-price-state.json; the latest not
 | `CREDITS.md` | Image sources, authors and licenses |
 | `scripts/check-apple-prices.mjs` | Official Apple page monitor and update writer |
 | `monitor/apple-price-state.json` | Baseline used to detect meaningful changes |
-| `monitor/heartbeat.json` | Monthly activity marker that keeps the schedule enabled |
-| `.github/workflows/apple-price-watch.yml` | Daily GitHub Actions schedule and notification |
+| `.github/workflows/apple-price-watch.yml` | Six-hour check, change-only sync and notification |
 | `編輯說明.md` | Editing and maintenance guide (Traditional Chinese) |
 
 ## How to Preview
@@ -59,7 +58,7 @@ node scripts/check-apple-prices.mjs --samples-dir "path\to\saved-apple-html" --d
 ## How to Edit Content
 
 1. Open `data.js` in any text editor (keep the file encoded as UTF-8).
-2. To change a price, edit the `usd` / `cny` / `gb` fields.
+2. To change a price, edit the `usd` / `hkd` / `cny` / `gb` fields.
 3. To add a year, append a new object to `window.IPHONE_DATA`.
 4. To change milestones or buying advice, edit `window.MILESTONES` / `window.ADVICE`.
 5. Save and refresh the browser.
@@ -83,15 +82,15 @@ Free to use for personal reference.
 
 ---
 
-# iPhone Price Archive｜歷年起售價格（2013–2026）
+# iPhone Price Archive｜歷年起售價格（2013 起）
 
 🌐 **線上網站：** https://sssssses123-hue.github.io/iphone-price-summary/
 
-給果粉的純靜態網站，記錄 **2013–2026** 每一年 iPhone 的首發起售價，並附價格走勢圖、重要節點與選購建議。
+給果粉的純靜態網站，記錄 **2013 年起** 每一年 iPhone 在美國、香港與中國大陸的首發起售價，並附價格走勢圖、重要節點與選購建議。頁面年份會隨日曆年自動延伸到下一年。
 
 ## 功能特色
 
-- 逐年起售價格（美國首發價 + 中國大陸人民幣參考價）
+- 逐年起售價格（美國美元、香港港幣與中國大陸人民幣三地對照）
 - 「每年最便宜新款」價格走勢圖（瀏覽器自動產生 SVG）
 - 重要節點時間軸
 - 依需求與預算的選購建議
@@ -100,15 +99,15 @@ Free to use for personal reference.
 - 50 款互動式機型圖鑑：搜尋、年份篩選、排序、詳情彈窗與並排比較
 - 每款 iPhone 使用可追溯來源的真實產品圖，Plus／Max 以尺寸比例區分
 - 沉浸式 Apple Park 主視覺、產品／人物故事牆與亮暗主題
-- 每日自動檢查 Apple 美國與中國大陸官方商店頁面
+- 自動檢查 Apple 美國、香港與中國大陸官方商店頁面
 
 ## Apple 價格自動監測
 
-- `.github/workflows/apple-price-watch.yml` 每天 **UTC 02:23／北京時間 10:23** 執行，也可在 GitHub Actions 頁面手動啟動。
-- `scripts/check-apple-prices.mjs` 會讀取 Apple 官方美、中 `Buy iPhone` 頁面及各機型購買頁，比對價格、起始容量、陣容與新機標籤。
-- 發現**新機型**且美、中價格與起始容量都可從官方頁面確認時，會自動寫入 `data.js`、提交到 GitHub，GitHub Pages 隨後發布新版本。
+- `.github/workflows/apple-price-watch.yml` 每 6 小時檢查一次，也可在 GitHub Actions 頁面手動啟動。
+- `scripts/check-apple-prices.mjs` 會讀取 Apple 官方美國、香港與中國大陸 `Buy iPhone` 頁面及各機型購買頁，比對價格、起始容量、陣容與新機標籤。
+- 發現**新機型**且三地價格與起始容量都可從官方頁面確認時，會自動寫入 `data.js`、提交到 GitHub，GitHub Pages 隨後發布新版本。
 - 既有機型若價格、容量或陣容狀態改變，會提交監測狀態並開啟 GitHub Issue 通知；**不會用後來零售價或促銷價改寫歷史首發價**。
-- 基準資料位於 `monitor/apple-price-state.json`，最近一次通知內容位於 `monitor/latest-report.md`。`monitor/heartbeat.json` 每 30 天更新一次，避免 GitHub 因倉庫長期沒有活動而停用排程。
+- 沒有實質官網變動時不會建立 commit；基準資料位於 `monitor/apple-price-state.json`，最近一次通知內容位於 `monitor/latest-report.md`。
 
 ## 檔案結構
 
@@ -122,8 +121,7 @@ Free to use for personal reference.
 | `CREDITS.md` | 圖片來源、作者與授權資訊 |
 | `scripts/check-apple-prices.mjs` | Apple 官方頁面監測與自動更新程式 |
 | `monitor/apple-price-state.json` | 判斷實質變動的基準資料 |
-| `monitor/heartbeat.json` | 每月活動標記，避免排程被 GitHub 停用 |
-| `.github/workflows/apple-price-watch.yml` | 每日排程與 GitHub Issue 通知 |
+| `.github/workflows/apple-price-watch.yml` | 每 6 小時檢查、僅在官網有變動時同步及通知 |
 | `編輯說明.md` | 編輯與維護教學（繁體中文） |
 
 ## 如何預覽
@@ -139,7 +137,7 @@ node scripts/check-apple-prices.mjs --samples-dir "已儲存的 Apple HTML 資�
 ## 如何編輯內容
 
 1. 用文字編輯器開啟 `data.js`（保持 UTF-8 編碼）。
-2. 改價格：修改 `usd`、`cny`、`gb` 欄位。
+2. 改價格：修改 `usd`、`hkd`、`cny`、`gb` 欄位。
 3. 新增年份：在 `window.IPHONE_DATA` 陣列加入一筆物件。
 4. 改節點或建議：修改 `window.MILESTONES`、`window.ADVICE`。
 5. 存檔後重新整理瀏覽器。

@@ -211,7 +211,7 @@ button { color: inherit; }
 .iphone-card:hover .device-image { transform: translateY(-4px) scale(calc(var(--device-scale) * 1.03)); }
 .product-image-label { position: absolute; right: 4px; top: 2px; color: var(--muted-2); font-size: 8px; letter-spacing: 1.1px; text-transform: uppercase; }
 .card-title { position: relative; z-index: 2; margin: 0; font-size: 19px; line-height: 1.2; letter-spacing: -0.5px; }
-.card-subline { position: relative; z-index: 2; display: flex; align-items: baseline; gap: 7px; margin-top: 5px; }
+.card-subline { position: relative; z-index: 2; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; margin-top: 5px; }
 .card-subline strong { font-size: 17px; font-variant-numeric: tabular-nums; }
 .card-subline span { color: var(--muted); font-size: 11px; }
 .card-note { position: relative; z-index: 2; color: var(--muted); font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 10px 0 0; min-height: 40px; }
@@ -305,7 +305,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 52px; color: var(--m
 .modal-note { color: var(--muted); font-size: 13.5px; margin: 18px 0 0; }
 .modal-source { color: var(--muted-2); font-size: 10px; margin: 12px 0 0; }
 .modal-source a { color: var(--accent-dark); text-decoration: none; }
-.modal-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+.modal-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px; }
 .fact { padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,0.03); }
 .fact small { display: block; color: var(--muted); font-size: 10px; }
 .fact strong { display: block; margin-top: 4px; font-size: 14px; }

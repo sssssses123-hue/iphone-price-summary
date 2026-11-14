@@ -28,6 +28,7 @@
         year: yearEntry.year,
         name: model.name,
         usd: model.usd,
+        hkd: model.hkd,
         cny: model.cny,
         gb: model.gb,
         note: yearEntry.note || "",
@@ -39,6 +40,7 @@
   function byId(id) { return document.getElementById(id); }
   function all(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
   function usd(value) { return "$" + Number(value).toLocaleString("en-US"); }
+  function hkd(value) { return "HK$" + Number(value).toLocaleString("en-US"); }
   function cny(value) { return "RMB " + Number(value).toLocaleString("en-US"); }
   function slug(value) { return String(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function escapeHtml(value) {
@@ -85,7 +87,13 @@
       '</figure>';
   }
   function renderMeta() {
-    document.title = SITE.title || "iPhone Price Archive";
+    var dataYears = DATA.map(function (entry) { return entry.year; });
+    var firstYear = dataYears.length ? Math.min.apply(null, dataYears) : 2013;
+    var lastYear = Math.max(dataYears.length ? Math.max.apply(null, dataYears) : firstYear, new Date().getFullYear());
+    var yearRange = firstYear + "–" + lastYear;
+    var yearCount = lastYear - firstYear + 1;
+    document.title = yearRange + " iPhone 匯總｜" + (SITE.title || "iPhone Price Archive");
+
     var heroTitle = byId("site-title");
     if (heroTitle) {
       var heroParts = String(SITE.heroTitle || SITE.title || "每一代 iPhone，｜價格與設計的進化史").split("｜");
@@ -93,14 +101,25 @@
     }
     setText("site-subtitle", SITE.subtitle || "從第一代到最新機型，收藏每一年的價格與設計轉折。");
     setText("site-updated", "更新日期：" + (SITE.updated || ""));
+    setText("hero-kicker-label", yearRange + " · " + yearCount + " YEARS OF iPHONE");
+    setText("site-count", yearCount + " 年 · " + records.length + " 款代表機型");
+
+    var description = "追蹤 " + yearRange + " 每一代 iPhone 的美國、香港與中國大陸首發起售價、外觀辨識、重要節點與選購建議。";
+    setMetaContent('meta[name="description"]', description);
+    setMetaContent('meta[property="og:title"]', yearRange + " iPhone 匯總｜" + (SITE.title || "iPhone Price Archive"));
+    setMetaContent('meta[property="og:description"]', description);
 
     if (!DATA.length) return;
-    var years = DATA.map(function (entry) { return entry.year; });
     var values = DATA.map(function (entry) { return entry.cheapestUsd; });
-    setText("stat-span", years[0] + "–" + years[years.length - 1]);
+    setText("stat-span", yearRange);
     setText("stat-lowest", usd(Math.min.apply(null, values)));
     setText("stat-highest", usd(Math.max.apply(null, values)));
     setText("stat-now", usd(DATA[DATA.length - 1].cheapestUsd));
+  }
+
+  function setMetaContent(selector, content) {
+    var node = document.querySelector(selector);
+    if (node) node.setAttribute("content", content);
   }
 
   function populateYears() {
@@ -115,7 +134,7 @@
   function filteredRecords() {
     var query = state.query.trim().toLowerCase();
     var rows = records.filter(function (item) {
-      var matchesQuery = !query || [item.name, item.year, item.usd, item.cny].join(" ").toLowerCase().indexOf(query) >= 0;
+      var matchesQuery = !query || [item.name, item.year, item.usd, item.hkd, item.cny].join(" ").toLowerCase().indexOf(query) >= 0;
       var matchesYear = state.year === "all" || String(item.year) === String(state.year);
       return matchesQuery && matchesYear;
     });
@@ -144,7 +163,7 @@
         '<div class="card-topline"><span class="card-year">' + item.year + '</span><span class="card-price">' + usd(item.usd) + '</span></div>' +
         '<div class="device-visual">' + renderDeviceImage(item) + '</div>' +
         '<h3 class="card-title">' + escapeHtml(item.name) + '</h3>' +
-        '<div class="card-subline"><strong>' + usd(item.usd) + '</strong><span>' + cny(item.cny) + ' · ' + item.gb + 'GB</span></div>' +
+        '<div class="card-subline"><strong>' + usd(item.usd) + '</strong><span>US · HK ' + hkd(item.hkd) + ' · CN ' + cny(item.cny) + ' · ' + item.gb + 'GB</span></div>' +
         '<p class="card-note">' + escapeHtml(item.note) + '</p>' +
         '<div class="card-footer"><span class="capacity-pill">' + item.gb + 'GB 起</span><button class="compare-toggle" type="button" data-compare="' + item.id + '">' + (selected ? "已加入比較" : "+ 加入比較") + '</button></div>' +
       '</article>';
@@ -166,7 +185,7 @@
       var items = grouped.get(year);
       var yearEntry = DATA.filter(function (entry) { return entry.year === year; })[0];
       var modelsHtml = items.map(function (item) {
-        return '<div class="model-row"><span class="model-name">' + escapeHtml(item.name) + '</span><span class="model-price">' + usd(item.usd) + ' / ' + cny(item.cny) + '</span><span class="model-gb">' + item.gb + 'GB</span></div>';
+        return '<div class="model-row"><span class="model-name">' + escapeHtml(item.name) + '</span><span class="model-price">US ' + usd(item.usd) + ' · HK ' + hkd(item.hkd) + ' · CN ' + cny(item.cny) + '</span><span class="model-gb">' + item.gb + 'GB</span></div>';
       }).join("");
       return '<tr><td class="td-year">' + year + '</td><td class="td-models">' + modelsHtml + '</td><td class="td-cheapest"><span class="badge">' + usd(yearEntry.cheapestUsd) + '</span></td><td class="td-note">' + escapeHtml(yearEntry.note || "") + '</td></tr>';
     }).join("") : '<tr><td colspan="4">沒有找到符合條件的機型</td></tr>';
@@ -199,10 +218,11 @@
         '<div><span class="modal-kicker">' + item.year + ' · LAUNCH PRICE</span>' +
         '<h2 id="modal-title">' + escapeHtml(item.name) + '</h2>' +
         '<div class="modal-price">' + usd(item.usd) + '</div>' +
-        '<div class="modal-cny">' + cny(item.cny) + ' · ' + item.gb + 'GB 起</div>' +
+        '<div class="modal-cny">HK ' + hkd(item.hkd) + ' · CN ' + cny(item.cny) + ' · ' + item.gb + 'GB 起</div>' +
         '<p class="modal-note">' + escapeHtml(item.note) + '</p>' +
         '<div class="modal-facts">' +
           '<div class="fact"><small>美國首發</small><strong>' + usd(item.usd) + '</strong></div>' +
+          '<div class="fact"><small>香港首發</small><strong>' + hkd(item.hkd) + '</strong></div>' +
           '<div class="fact"><small>中國大陸首發</small><strong>' + cny(item.cny) + '</strong></div>' +
           '<div class="fact"><small>起始容量</small><strong>' + item.gb + 'GB</strong></div>' +
         '</div>' +
@@ -257,6 +277,7 @@
     var rows = [
       ["年份", function (item) { return item.year + " 年"; }],
       ["美國首發", function (item) { return usd(item.usd); }],
+      ["香港首發", function (item) { return hkd(item.hkd); }],
       ["中國大陸首發", function (item) { return cny(item.cny); }],
       ["起始容量", function (item) { return item.gb + "GB"; }],
       ["當年度入門款", function (item) { return usd(item.cheapestUsd); }],

@@ -1,8 +1,9 @@
 {
-  "version": 1,
+  "version": 2,
   "lastChangedAt": "2026-10-17T07:02:59.473Z",
   "sources": {
     "us": "https://www.apple.com/shop/buy-iphone",
+    "hk": "https://www.apple.com/hk/shop/buy-iphone",
     "cn": "https://www.apple.com.cn/shop/buy-iphone"
   },
   "cards": {
@@ -58,6 +59,63 @@
         "eyebrow": "NEW",
         "price": 1999,
         "currency": "USD",
+        "modelNames": [
+          "iPhone Duo"
+        ]
+      }
+    ],
+    "hk": [
+      {
+        "title": "iPhone 16",
+        "eyebrow": "",
+        "price": 6999,
+        "currency": "HKD",
+        "modelNames": [
+          "iPhone 16"
+        ]
+      },
+      {
+        "title": "iPhone 17",
+        "eyebrow": "",
+        "price": 7799,
+        "currency": "HKD",
+        "modelNames": [
+          "iPhone 17"
+        ]
+      },
+      {
+        "title": "iPhone 17e",
+        "eyebrow": "",
+        "price": 5999,
+        "currency": "HKD",
+        "modelNames": [
+          "iPhone 17e"
+        ]
+      },
+      {
+        "title": "iPhone 18 Pro & iPhone 18 Pro Max",
+        "eyebrow": "NEW",
+        "price": 10499,
+        "currency": "HKD",
+        "modelNames": [
+          "iPhone 18 Pro",
+          "iPhone 18 Pro Max"
+        ]
+      },
+      {
+        "title": "iPhone Air",
+        "eyebrow": "",
+        "price": 9499,
+        "currency": "HKD",
+        "modelNames": [
+          "iPhone Air"
+        ]
+      },
+      {
+        "title": "iPhone Duo",
+        "eyebrow": "NEW",
+        "price": 17499,
+        "currency": "HKD",
         "modelNames": [
           "iPhone Duo"
         ]
@@ -149,6 +207,36 @@
       },
       "iPhone Duo": {
         "price": 1999,
+        "gb": 256
+      }
+    },
+    "hk": {
+      "iPhone 16": {
+        "price": 6999,
+        "gb": 128
+      },
+      "iPhone 17": {
+        "price": 7799,
+        "gb": 256
+      },
+      "iPhone 17e": {
+        "price": 5999,
+        "gb": 256
+      },
+      "iPhone 18 Pro": {
+        "price": 10499,
+        "gb": 256
+      },
+      "iPhone 18 Pro Max": {
+        "price": 11499,
+        "gb": 256
+      },
+      "iPhone Air": {
+        "price": 9499,
+        "gb": 256
+      },
+      "iPhone Duo": {
+        "price": 17499,
         "gb": 256
       }
     },

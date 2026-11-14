@@ -1,5 +1,5 @@
 // ============================================================
-//  iPhone 歷年起售價格資料檔（2013–2026）
+//  iPhone 歷年起售價格資料檔（起始年份由第一筆資料自動決定）
 //  ------------------------------------------------------------
 //  這是整站唯一需要編輯的資料檔：
 //  新增年份、修改價格、更新說明，都在這裡完成，
@@ -10,6 +10,7 @@
 //    models       該年發表的機型（陣列）
 //      name       機型名稱
 //      usd        美國官網首發起售價（美元，數字）
+//      hkd        香港官網首發起售價（港幣，數字）
 //      cny        中國大陸官網起售價（人民幣，數字）
 //      gb         起售容量（GB，數字）
 //    cheapestUsd  該年「最便宜新款」的美元起售價（畫走勢圖用）
@@ -17,18 +18,18 @@
 // ============================================================
 
 window.SITE = {
-  title: "iPhone Price Archive · 2013–2026",
-  subtitle: "從 iPhone 5s 到摺疊 iPhone Duo，收藏每年首發價格、代表機型與產品設計的關鍵轉折。",
+  title: "iPhone Price Archive",
+  subtitle: "從 iPhone 5s 到摺疊 iPhone Duo，對照美國、香港與中國大陸的每年首發價格、代表機型與設計轉折。",
   heroTitle: "每一代 iPhone，｜價格與設計的進化史",
-  updated: "2026-09-20"
+  updated: "2026-11-14"
 };
 
 window.IPHONE_DATA = [
   {
     year: 2013,
     models: [
-      { name: "iPhone 5c", usd: 549, cny: 4488, gb: 16 },
-      { name: "iPhone 5s", usd: 649, cny: 5288, gb: 16 }
+      { name: "iPhone 5c", usd: 549, hkd: 4688, cny: 4488, gb: 16 },
+      { name: "iPhone 5s", usd: 649, hkd: 5588, cny: 5288, gb: 16 }
     ],
     cheapestUsd: 549,
     note: "iPhone 5s 首搭 Touch ID 指紋辨識與 64 位元 A7 晶片；5c 為多彩聚碳酸酯機身的入門款。"
@@ -36,8 +37,8 @@ window.IPHONE_DATA = [
   {
     year: 2014,
     models: [
-      { name: "iPhone 6", usd: 649, cny: 5288, gb: 16 },
-      { name: "iPhone 6 Plus", usd: 749, cny: 6088, gb: 16 }
+      { name: "iPhone 6", usd: 649, hkd: 5588, cny: 5288, gb: 16 },
+      { name: "iPhone 6 Plus", usd: 749, hkd: 6388, cny: 6088, gb: 16 }
     ],
     cheapestUsd: 649,
     note: "螢幕加大至 4.7 吋與 5.5 吋，正式進入大螢幕時代。"
@@ -45,8 +46,8 @@ window.IPHONE_DATA = [
   {
     year: 2015,
     models: [
-      { name: "iPhone 6s", usd: 649, cny: 5288, gb: 16 },
-      { name: "iPhone 6s Plus", usd: 749, cny: 6088, gb: 16 }
+      { name: "iPhone 6s", usd: 649, hkd: 5588, cny: 5288, gb: 16 },
+      { name: "iPhone 6s Plus", usd: 749, hkd: 6388, cny: 6088, gb: 16 }
     ],
     cheapestUsd: 649,
     note: "加入 3D Touch 壓力感應與 1200 萬畫素相機。"
@@ -54,9 +55,9 @@ window.IPHONE_DATA = [
   {
     year: 2016,
     models: [
-      { name: "iPhone SE（第 1 代）", usd: 399, cny: 3288, gb: 16 },
-      { name: "iPhone 7", usd: 649, cny: 5388, gb: 32 },
-      { name: "iPhone 7 Plus", usd: 769, cny: 6388, gb: 32 }
+      { name: "iPhone SE（第 1 代）", usd: 399, hkd: 3488, cny: 3288, gb: 16 },
+      { name: "iPhone 7", usd: 649, hkd: 5588, cny: 5388, gb: 32 },
+      { name: "iPhone 7 Plus", usd: 769, hkd: 6588, cny: 6388, gb: 32 }
     ],
     cheapestUsd: 399,
     note: "iPhone SE 回歸 4 吋小螢幕；iPhone 7 取消 3.5mm 耳機孔並加入防水。"
@@ -64,9 +65,9 @@ window.IPHONE_DATA = [
   {
     year: 2017,
     models: [
-      { name: "iPhone 8", usd: 699, cny: 5888, gb: 64 },
-      { name: "iPhone 8 Plus", usd: 799, cny: 6688, gb: 64 },
-      { name: "iPhone X", usd: 999, cny: 8388, gb: 64 }
+      { name: "iPhone 8", usd: 699, hkd: 5988, cny: 5888, gb: 64 },
+      { name: "iPhone 8 Plus", usd: 799, hkd: 6888, cny: 6688, gb: 64 },
+      { name: "iPhone X", usd: 999, hkd: 8588, cny: 8388, gb: 64 }
     ],
     cheapestUsd: 699,
     note: "十週年 iPhone X 採用全螢幕與 Face ID，旗艦首度突破 999 美元。"
@@ -74,9 +75,9 @@ window.IPHONE_DATA = [
   {
     year: 2018,
     models: [
-      { name: "iPhone XR", usd: 749, cny: 6499, gb: 64 },
-      { name: "iPhone XS", usd: 999, cny: 8699, gb: 64 },
-      { name: "iPhone XS Max", usd: 1099, cny: 9599, gb: 64 }
+      { name: "iPhone XR", usd: 749, hkd: 6499, cny: 6499, gb: 64 },
+      { name: "iPhone XS", usd: 999, hkd: 8599, cny: 8699, gb: 64 },
+      { name: "iPhone XS Max", usd: 1099, hkd: 9499, cny: 9599, gb: 64 }
     ],
     cheapestUsd: 749,
     note: "iPhone XR 以 LCD 全螢幕與多彩配色，成為較親民的選擇。"
@@ -84,9 +85,9 @@ window.IPHONE_DATA = [
   {
     year: 2019,
     models: [
-      { name: "iPhone 11", usd: 699, cny: 5499, gb: 64 },
-      { name: "iPhone 11 Pro", usd: 999, cny: 8699, gb: 64 },
-      { name: "iPhone 11 Pro Max", usd: 1099, cny: 9599, gb: 64 }
+      { name: "iPhone 11", usd: 699, hkd: 5999, cny: 5499, gb: 64 },
+      { name: "iPhone 11 Pro", usd: 999, hkd: 8599, cny: 8699, gb: 64 },
+      { name: "iPhone 11 Pro Max", usd: 1099, hkd: 9499, cny: 9599, gb: 64 }
     ],
     cheapestUsd: 699,
     note: "iPhone 11 起售價較 XR 調降 50 美元，並加入雙鏡頭與夜間模式。"
@@ -94,11 +95,11 @@ window.IPHONE_DATA = [
   {
     year: 2020,
     models: [
-      { name: "iPhone SE（第 2 代）", usd: 399, cny: 3299, gb: 64 },
-      { name: "iPhone 12 mini", usd: 699, cny: 5499, gb: 64 },
-      { name: "iPhone 12", usd: 799, cny: 6299, gb: 64 },
-      { name: "iPhone 12 Pro", usd: 999, cny: 8499, gb: 128 },
-      { name: "iPhone 12 Pro Max", usd: 1099, cny: 9299, gb: 128 }
+      { name: "iPhone SE（第 2 代）", usd: 399, hkd: 3399, cny: 3299, gb: 64 },
+      { name: "iPhone 12 mini", usd: 699, hkd: 5999, cny: 5499, gb: 64 },
+      { name: "iPhone 12", usd: 799, hkd: 6799, cny: 6299, gb: 64 },
+      { name: "iPhone 12 Pro", usd: 999, hkd: 8499, cny: 8499, gb: 128 },
+      { name: "iPhone 12 Pro Max", usd: 1099, hkd: 9399, cny: 9299, gb: 128 }
     ],
     cheapestUsd: 399,
     note: "全系支援 5G、回歸方正邊框，並導入 MagSafe 磁吸配件。"
@@ -106,10 +107,10 @@ window.IPHONE_DATA = [
   {
     year: 2021,
     models: [
-      { name: "iPhone 13 mini", usd: 699, cny: 5199, gb: 128 },
-      { name: "iPhone 13", usd: 799, cny: 5999, gb: 128 },
-      { name: "iPhone 13 Pro", usd: 999, cny: 7999, gb: 128 },
-      { name: "iPhone 13 Pro Max", usd: 1099, cny: 8999, gb: 128 }
+      { name: "iPhone 13 mini", usd: 699, hkd: 5999, cny: 5199, gb: 128 },
+      { name: "iPhone 13", usd: 799, hkd: 6799, cny: 5999, gb: 128 },
+      { name: "iPhone 13 Pro", usd: 999, hkd: 8499, cny: 7999, gb: 128 },
+      { name: "iPhone 13 Pro Max", usd: 1099, hkd: 9399, cny: 8999, gb: 128 }
     ],
     cheapestUsd: 699,
     note: "mini 與標準版起售容量提升至 128GB，售價與前代相同（等於變相降價）。"
@@ -117,11 +118,11 @@ window.IPHONE_DATA = [
   {
     year: 2022,
     models: [
-      { name: "iPhone SE（第 3 代）", usd: 429, cny: 3499, gb: 64 },
-      { name: "iPhone 14", usd: 799, cny: 5999, gb: 128 },
-      { name: "iPhone 14 Plus", usd: 899, cny: 6999, gb: 128 },
-      { name: "iPhone 14 Pro", usd: 999, cny: 7999, gb: 128 },
-      { name: "iPhone 14 Pro Max", usd: 1099, cny: 8999, gb: 128 }
+      { name: "iPhone SE（第 3 代）", usd: 429, hkd: 3699, cny: 3499, gb: 64 },
+      { name: "iPhone 14", usd: 799, hkd: 6899, cny: 5999, gb: 128 },
+      { name: "iPhone 14 Plus", usd: 899, hkd: 7699, cny: 6999, gb: 128 },
+      { name: "iPhone 14 Pro", usd: 999, hkd: 8599, cny: 7999, gb: 128 },
+      { name: "iPhone 14 Pro Max", usd: 1099, hkd: 9399, cny: 8999, gb: 128 }
     ],
     cheapestUsd: 429,
     note: "標準款沿用 A15 晶片；Pro 系列才有「動態島」與 A16。"
@@ -129,10 +130,10 @@ window.IPHONE_DATA = [
   {
     year: 2023,
     models: [
-      { name: "iPhone 15", usd: 799, cny: 5999, gb: 128 },
-      { name: "iPhone 15 Plus", usd: 899, cny: 6999, gb: 128 },
-      { name: "iPhone 15 Pro", usd: 999, cny: 7999, gb: 128 },
-      { name: "iPhone 15 Pro Max", usd: 1199, cny: 9999, gb: 256 }
+      { name: "iPhone 15", usd: 799, hkd: 6899, cny: 5999, gb: 128 },
+      { name: "iPhone 15 Plus", usd: 899, hkd: 7699, cny: 6999, gb: 128 },
+      { name: "iPhone 15 Pro", usd: 999, hkd: 8599, cny: 7999, gb: 128 },
+      { name: "iPhone 15 Pro Max", usd: 1199, hkd: 10199, cny: 9999, gb: 256 }
     ],
     cheapestUsd: 799,
     note: "全系改採 USB-C，動態島下放至標準款。"
@@ -140,10 +141,10 @@ window.IPHONE_DATA = [
   {
     year: 2024,
     models: [
-      { name: "iPhone 16", usd: 799, cny: 5999, gb: 128 },
-      { name: "iPhone 16 Plus", usd: 899, cny: 6999, gb: 128 },
-      { name: "iPhone 16 Pro", usd: 999, cny: 7999, gb: 128 },
-      { name: "iPhone 16 Pro Max", usd: 1199, cny: 9999, gb: 256 }
+      { name: "iPhone 16", usd: 799, hkd: 6899, cny: 5999, gb: 128 },
+      { name: "iPhone 16 Plus", usd: 899, hkd: 7699, cny: 6999, gb: 128 },
+      { name: "iPhone 16 Pro", usd: 999, hkd: 8599, cny: 7999, gb: 128 },
+      { name: "iPhone 16 Pro Max", usd: 1199, hkd: 10199, cny: 9999, gb: 256 }
     ],
     cheapestUsd: 799,
     note: "加入「相機控制」按鈕與 A18 晶片，強調 Apple Intelligence。"
@@ -151,11 +152,11 @@ window.IPHONE_DATA = [
   {
     year: 2025,
     models: [
-      { name: "iPhone 16e", usd: 599, cny: 4499, gb: 128 },
-      { name: "iPhone 17", usd: 799, cny: 5999, gb: 256 },
-      { name: "iPhone Air", usd: 999, cny: 7999, gb: 256 },
-      { name: "iPhone 17 Pro", usd: 1099, cny: 8999, gb: 256 },
-      { name: "iPhone 17 Pro Max", usd: 1199, cny: 9999, gb: 256 }
+      { name: "iPhone 16e", usd: 599, hkd: 5099, cny: 4499, gb: 128 },
+      { name: "iPhone 17", usd: 799, hkd: 6899, cny: 5999, gb: 256 },
+      { name: "iPhone Air", usd: 999, hkd: 8599, cny: 7999, gb: 256 },
+      { name: "iPhone 17 Pro", usd: 1099, hkd: 9399, cny: 8999, gb: 256 },
+      { name: "iPhone 17 Pro Max", usd: 1199, hkd: 10199, cny: 9999, gb: 256 }
     ],
     cheapestUsd: 599,
     note: "推出首款超薄 iPhone Air；標準款容量升級至 256GB 但售價不變。"
@@ -163,11 +164,11 @@ window.IPHONE_DATA = [
   {
     year: 2026,
     models: [
-      { name: "iPhone 17e", usd: 699, cny: 5299, gb: 256 },
-      { name: "iPhone Air", usd: 1099, cny: 8799, gb: 256 },
-      { name: "iPhone 18 Pro", usd: 1199, cny: 9999, gb: 256 },
-      { name: "iPhone 18 Pro Max", usd: 1299, cny: 10999, gb: 256 },
-      { name: "iPhone Duo", usd: 1999, cny: 15999, gb: 256 }
+      { name: "iPhone 17e", usd: 699, hkd: 5099, cny: 5299, gb: 256 },
+      { name: "iPhone Air", usd: 1099, hkd: 9499, cny: 8799, gb: 256 },
+      { name: "iPhone 18 Pro", usd: 1199, hkd: 10499, cny: 9999, gb: 256 },
+      { name: "iPhone 18 Pro Max", usd: 1299, hkd: 11499, cny: 10999, gb: 256 },
+      { name: "iPhone Duo", usd: 1999, hkd: 17499, cny: 15999, gb: 256 }
     ],
     cheapestUsd: 699,
     note: "推出首款摺疊 iPhone Duo（1999 美元起）；iPhone 18 僅保留 Pro 系列，17e、Air 與 Pro 起售價均較前代上調。"

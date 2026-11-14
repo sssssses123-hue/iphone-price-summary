@@ -10,11 +10,10 @@ const DATA_FILE = path.join(ROOT, "data.js");
 const MONITOR_DIR = path.join(ROOT, "monitor");
 const STATE_FILE = path.join(MONITOR_DIR, "apple-price-state.json");
 const REPORT_FILE = path.join(MONITOR_DIR, "latest-report.md");
-const HEARTBEAT_FILE = path.join(MONITOR_DIR, "heartbeat.json");
-const HEARTBEAT_INTERVAL_MS = 30 * 24 * 60 * 60 * 1_000;
 
 const SOURCES = {
   us: "https://www.apple.com/shop/buy-iphone",
+  hk: "https://www.apple.com/hk/shop/buy-iphone",
   cn: "https://www.apple.com.cn/shop/buy-iphone"
 };
 
@@ -128,7 +127,11 @@ function parseCards(html, baseUrl) {
       eyebrow,
       href,
       price,
-      currency: /RMB|￥/i.test(priceBlock) ? "CNY" : "USD",
+      currency: /RMB|￥/i.test(priceBlock)
+        ? "CNY"
+        : /HK\$|HKD|港幣/i.test(priceBlock)
+          ? "HKD"
+          : "USD",
       modelNames,
       isLaunchMark: /new|新款|pre-?order|预购|預購|即将/i.test(eyebrow)
     });
@@ -233,7 +236,7 @@ async function fetchText(url, sampleName) {
       const response = await fetch(url, {
         headers: {
           "user-agent": USER_AGENT,
-          "accept-language": "en-US,en;q=0.9,zh-CN;q=0.8"
+          "accept-language": "en-US,en;q=0.9,zh-HK;q=0.85,zh-CN;q=0.8"
         },
         redirect: "follow",
         signal: controller.signal
@@ -361,7 +364,7 @@ async function fetchProductDetails(region, cards) {
   return buildCurrentDetails(region, cards, cache);
 }
 
-function compareCards(before, after) {
+function compareCards(regionLabel, before, after) {
   const changes = [];
   const beforeMap = new Map(before.map((card) => [card.title, card]));
   const afterMap = new Map(after.map((card) => [card.title, card]));
@@ -369,29 +372,29 @@ function compareCards(before, after) {
   for (const [title, next] of afterMap) {
     const previous = beforeMap.get(title);
     if (!previous) {
-      changes.push(`新增頁面卡片：${title}`);
+      changes.push(`${regionLabel}新增頁面卡片：${title}`);
       continue;
     }
     if (previous.price !== next.price) {
       changes.push(
-        `${title} 頁面起售價：${previous.currency === "CNY" ? "RMB " : "$"}${previous.price.toLocaleString("en-US")} → ${next.currency === "CNY" ? "RMB " : "$"}${next.price.toLocaleString("en-US")}`
+        `${regionLabel} ${title} 頁面起售價：${formatPrice(previous.currency, previous.price)} → ${formatPrice(next.currency, next.price)}`
       );
     }
     if (previous.eyebrow !== next.eyebrow) {
       changes.push(
-        `${title} 標籤：${previous.eyebrow || "無"} → ${next.eyebrow || "無"}`
+        `${regionLabel} ${title} 標籤：${previous.eyebrow || "無"} → ${next.eyebrow || "無"}`
       );
     }
   }
 
   for (const title of beforeMap.keys()) {
-    if (!afterMap.has(title)) changes.push(`移除頁面卡片：${title}`);
+    if (!afterMap.has(title)) changes.push(`${regionLabel}移除頁面卡片：${title}`);
   }
 
   return changes;
 }
 
-function compareDetails(before, after) {
+function compareDetails(regionLabel, before, after) {
   const changes = [];
   const models = new Set([...Object.keys(before), ...Object.keys(after)]);
 
@@ -400,12 +403,12 @@ function compareDetails(before, after) {
     const next = after[model] ?? {};
     if (previous.price !== next.price) {
       changes.push(
-        `${model} 基準價：${previous.price ?? "未知"} → ${next.price ?? "未知"}`
+        `${regionLabel} ${model} 基準價：${previous.price ?? "未知"} → ${next.price ?? "未知"}`
       );
     }
     if (previous.gb !== next.gb) {
       changes.push(
-        `${model} 起始容量：${previous.gb ?? "未知"}GB → ${next.gb ?? "未知"}GB`
+        `${regionLabel} ${model} 起始容量：${previous.gb ?? "未知"}GB → ${next.gb ?? "未知"}GB`
       );
     }
   }
@@ -416,8 +419,10 @@ function compareDetails(before, after) {
 function modelRows(details, cardsByRegion) {
   const modelNames = new Set([
     ...Object.keys(details.us),
+    ...Object.keys(details.hk),
     ...Object.keys(details.cn),
     ...cardsByRegion.us.flatMap((card) => card.modelNames),
+    ...cardsByRegion.hk.flatMap((card) => card.modelNames),
     ...cardsByRegion.cn.flatMap((card) => card.modelNames)
   ]);
 
@@ -430,16 +435,17 @@ function modelRows(details, cardsByRegion) {
     .map((model) => ({
       model,
       usd: details.us[model]?.price ?? null,
+      hkd: details.hk[model]?.price ?? null,
       cny: details.cn[model]?.price ?? null,
-      gb: details.us[model]?.gb ?? details.cn[model]?.gb ?? null
+      gb: details.us[model]?.gb ?? details.hk[model]?.gb ?? details.cn[model]?.gb ?? null
     }));
 }
 
 function formatPrice(currency, value) {
   if (value === null || value === undefined) return "未知";
-  return currency === "CNY"
-    ? `RMB ${value.toLocaleString("en-US")}`
-    : `$${value.toLocaleString("en-US")}`;
+  if (currency === "CNY") return `RMB ${value.toLocaleString("en-US")}`;
+  if (currency === "HKD") return `HK$${value.toLocaleString("en-US")}`;
+  return `$${value.toLocaleString("en-US")}`;
 }
 
 function buildReport({ now, dataChanges, pageChanges, detailChanges, rows }) {
@@ -448,7 +454,7 @@ function buildReport({ now, dataChanges, pageChanges, detailChanges, rows }) {
     "",
     `**檢查時間：** ${now.toISOString()}`,
     "",
-    `**官方來源：** [美國 Apple Store](${SOURCES.us})、[中國大陸 Apple Store](${SOURCES.cn})`,
+    `**官方來源：** [美國 Apple Store](${SOURCES.us})、[香港 Apple Store](${SOURCES.hk})、[中國大陸 Apple Store](${SOURCES.cn})`,
     "",
     "## 自動更新 `data.js`",
     ""
@@ -469,18 +475,18 @@ function buildReport({ now, dataChanges, pageChanges, detailChanges, rows }) {
   }
 
   lines.push("", "## 目前官方頁面起售資訊", "");
-  lines.push("| 機型 | 美國 | 中國大陸 | 起始容量 |");
-  lines.push("|---|---:|---:|---:|");
+  lines.push("| 機型 | 美國 | 香港 | 中國大陸 | 起始容量 |");
+  lines.push("|---|---:|---:|---:|---:|");
 
   for (const row of rows) {
     lines.push(
-      `| ${row.model} | ${formatPrice("USD", row.usd)} | ${formatPrice("CNY", row.cny)} | ${row.gb ? `${row.gb}GB` : "未知"} |`
+      `| ${row.model} | ${formatPrice("USD", row.usd)} | ${formatPrice("HKD", row.hkd)} | ${formatPrice("CNY", row.cny)} | ${row.gb ? `${row.gb}GB` : "未知"} |`
     );
   }
 
   lines.push(
     "",
-    "> 此監測只把 Apple 官方頁面價格寫入「新出現的機型」。既有機型的歷史首發價不會被後續目前售價或促銷價覆蓋。"
+    "> 此監測只把美國、香港與中國大陸 Apple 官方頁面都能確認的新機型寫入資料。既有機型的歷史首發價不會被後續目前售價或促銷價覆蓋。"
   );
 
   return `${lines.join("\n")}\n`;
@@ -500,57 +506,29 @@ async function writeIfChanged(file, content) {
   return true;
 }
 
-async function writeHeartbeat(now, force = false) {
-  let previous = null;
-  try {
-    previous = JSON.parse(await fs.readFile(HEARTBEAT_FILE, "utf8"));
-  } catch {
-    // First heartbeat or intentionally missing file.
-  }
-
-  const previousTime = Date.parse(previous?.lastHeartbeatAt ?? "");
-  if (
-    !force &&
-    Number.isFinite(previousTime) &&
-    now.getTime() - previousTime < HEARTBEAT_INTERVAL_MS
-  ) {
-    return false;
-  }
-
-  const content =
-    JSON.stringify(
-      {
-        version: 1,
-        lastHeartbeatAt: now.toISOString(),
-        purpose:
-          "Monthly repository activity keeps the scheduled Apple price monitor enabled."
-      },
-      null,
-      2
-    ) + "\n";
-
-  if (!dryRun) await writeIfChanged(HEARTBEAT_FILE, content);
-  return true;
-}
 async function main() {
   log(`checking ${SOURCES.us}`);
   const usHtml = await fetchText(SOURCES.us, "us-buy.html");
+  log(`checking ${SOURCES.hk}`);
+  const hkHtml = await fetchText(SOURCES.hk, "hk-buy.html");
   log(`checking ${SOURCES.cn}`);
   const cnHtml = await fetchText(SOURCES.cn, "cn-buy.html");
 
   const cardsByRegion = {
     us: parseCards(usHtml, SOURCES.us),
+    hk: parseCards(hkHtml, SOURCES.hk),
     cn: parseCards(cnHtml, SOURCES.cn)
   };
 
-  if (!cardsByRegion.us.length || !cardsByRegion.cn.length) {
+  if (!cardsByRegion.us.length || !cardsByRegion.hk.length || !cardsByRegion.cn.length) {
     throw new Error("Apple page parsing returned no iPhone cards");
   }
 
-  log(`parsed ${cardsByRegion.us.length} US cards and ${cardsByRegion.cn.length} CN cards`);
+  log(`parsed ${cardsByRegion.us.length} US, ${cardsByRegion.hk.length} HK and ${cardsByRegion.cn.length} CN cards`);
 
   const productDetails = {
     us: await fetchProductDetails("us", cardsByRegion.us),
+    hk: await fetchProductDetails("hk", cardsByRegion.hk),
     cn: await fetchProductDetails("cn", cardsByRegion.cn)
   };
 
@@ -562,6 +540,7 @@ async function main() {
 
   const allCurrentModels = new Set([
     ...cardsByRegion.us.flatMap((card) => card.modelNames),
+    ...cardsByRegion.hk.flatMap((card) => card.modelNames),
     ...cardsByRegion.cn.flatMap((card) => card.modelNames)
   ]);
 
@@ -570,19 +549,22 @@ async function main() {
     if (modelExists(loaded.data, model, currentYear)) continue;
 
     const usCard = cardsByRegion.us.find((card) => card.modelNames.includes(model));
+    const hkCard = cardsByRegion.hk.find((card) => card.modelNames.includes(model));
     const cnCard = cardsByRegion.cn.find((card) => card.modelNames.includes(model));
-    const hasLaunchMark = Boolean(usCard?.isLaunchMark || cnCard?.isLaunchMark);
+    const hasLaunchMark = Boolean(usCard?.isLaunchMark || hkCard?.isLaunchMark || cnCard?.isLaunchMark);
     const hasHistoricalEntry = modelExists(loaded.data, model);
     const usDetail = productDetails.us[model];
+    const hkDetail = productDetails.hk[model];
     const cnDetail = productDetails.cn[model];
 
     if (!hasHistoricalEntry || hasLaunchMark) {
-      if (usDetail?.price && cnDetail?.price && usDetail.gb && cnDetail.gb) {
+      if (usDetail?.price && hkDetail?.price && cnDetail?.price && usDetail.gb && hkDetail.gb && cnDetail.gb) {
         candidates.push({
           name: model,
           usd: usDetail.price,
+          hkd: hkDetail.price,
           cny: cnDetail.price,
-          gb: Math.min(usDetail.gb, cnDetail.gb),
+          gb: Math.min(usDetail.gb, hkDetail.gb, cnDetail.gb),
           isLaunchMark: hasLaunchMark
         });
       }
@@ -609,11 +591,12 @@ async function main() {
       targetEntry.models.push({
         name: candidate.name,
         usd: candidate.usd,
+        hkd: candidate.hkd,
         cny: candidate.cny,
         gb: candidate.gb
       });
       dataChanges.push(
-        `新增 ${candidate.name}：${formatPrice("USD", candidate.usd)} / ${formatPrice("CNY", candidate.cny)} / ${candidate.gb}GB`
+        `新增 ${candidate.name}：${formatPrice("USD", candidate.usd)} / ${formatPrice("HKD", candidate.hkd)} / ${formatPrice("CNY", candidate.cny)} / ${candidate.gb}GB`
       );
     }
 
@@ -628,15 +611,17 @@ async function main() {
   }
 
   const nextState = {
-    version: 1,
+    version: 2,
     lastChangedAt: now.toISOString(),
     sources: SOURCES,
     cards: {
       us: stableCards(cardsByRegion.us),
+      hk: stableCards(cardsByRegion.hk),
       cn: stableCards(cardsByRegion.cn)
     },
     details: {
       us: normalizeDetails(productDetails.us),
+      hk: normalizeDetails(productDetails.hk),
       cn: normalizeDetails(productDetails.cn)
     }
   };
@@ -651,30 +636,26 @@ async function main() {
   if (!previousState) {
     if (!dryRun) {
       await writeIfChanged(STATE_FILE, `${JSON.stringify(nextState, null, 2)}\n`);
-      await writeHeartbeat(now, true);
     }
     log("baseline state created; no update report on the first run");
     return;
   }
 
   const pageChanges = [
-    ...compareCards(previousState.cards?.us ?? [], nextState.cards.us),
-    ...compareCards(previousState.cards?.cn ?? [], nextState.cards.cn)
+    ...compareCards("美國", previousState.cards?.us ?? [], nextState.cards.us),
+    ...compareCards("香港", previousState.cards?.hk ?? [], nextState.cards.hk),
+    ...compareCards("中國大陸", previousState.cards?.cn ?? [], nextState.cards.cn)
   ];
   const detailChanges = [
-    ...compareDetails(previousState.details?.us ?? {}, nextState.details.us),
-    ...compareDetails(previousState.details?.cn ?? {}, nextState.details.cn)
+    ...compareDetails("美國", previousState.details?.us ?? {}, nextState.details.us),
+    ...compareDetails("香港", previousState.details?.hk ?? {}, nextState.details.hk),
+    ...compareDetails("中國大陸", previousState.details?.cn ?? {}, nextState.details.cn)
   ];
   const meaningfulChange =
     dataChanges.length || pageChanges.length || detailChanges.length;
 
   if (!meaningfulChange) {
-    const heartbeatWritten = await writeHeartbeat(now);
-    log(
-      heartbeatWritten
-        ? "monthly heartbeat updated; scheduled monitoring remains active"
-        : "no meaningful Apple lineup or price changes"
-    );
+    log("no meaningful Apple lineup or price changes; repository left untouched");
     return;
   }
 
@@ -692,7 +673,6 @@ async function main() {
     }
     await writeIfChanged(STATE_FILE, `${JSON.stringify(nextState, null, 2)}\n`);
     await writeIfChanged(REPORT_FILE, report);
-    await writeHeartbeat(now, true);
   }
 
   log(

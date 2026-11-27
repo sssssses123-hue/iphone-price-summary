@@ -18,7 +18,7 @@
 // ============================================================
 
 window.SITE = {
-  title: "iPhone Price Archive",
+  title: "果粉之家",
   subtitle: "從 iPhone 5s 到摺疊 iPhone Duo，對照美國、香港與中國大陸的每年首發價格、代表機型與設計轉折。",
   heroTitle: "每一代 iPhone，｜價格與設計的進化史",
   updated: "2026-11-14"

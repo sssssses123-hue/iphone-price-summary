@@ -1,4 +1,4 @@
-# iPhone Price Archive (2013 onward)
+# 果粉之家｜iPhone 歷年售價匯總（2013 起）
 
 🌐 **Live site:** https://sssssses123-hue.github.io/iphone-price-summary/
 
@@ -82,7 +82,7 @@ Free to use for personal reference.
 
 ---
 
-# iPhone Price Archive｜歷年起售價格（2013 起）
+# 果粉之家｜iPhone 歷年起售價格（2013 起）
 
 🌐 **線上網站：** https://sssssses123-hue.github.io/iphone-price-summary/
 

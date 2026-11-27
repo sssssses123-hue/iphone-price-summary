@@ -3,188 +3,169 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#05070d">
-  <meta name="description" content="追蹤歷代 iPhone 的美國、香港與中國大陸首發起售價、外觀辨識、重要節點與選購建議。">
-  <meta property="og:title" content="iPhone Price Archive｜歷年售價匯總">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="果粉之家：追蹤歷代 iPhone 的美國、香港與中國大陸首發起售價、外觀辨識、重要節點與選購建議。">
+  <meta property="og:title" content="果粉之家｜iPhone 歷年售價匯總">
   <meta property="og:description" content="用三地價格、設計與時間軸，收藏 iPhone 的進化史。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sssssses123-hue.github.io/iphone-price-summary/">
   <meta property="og:image" content="https://sssssses123-hue.github.io/iphone-price-summary/assets/apple-park.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>iPhone Price Archive｜歷年售價匯總</title>
+  <title>果粉之家｜iPhone 歷年售價匯總</title>
   <link rel="preload" as="image" href="assets/apple-park.jpg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <div class="scroll-progress" id="scroll-progress"></div>
 
   <nav class="site-nav" id="site-nav" aria-label="主要導覽">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="回到首頁">
-        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-copy">
-          <strong>iPhone Price Archive</strong>
-          <small>Design × Price × Time</small>
+          <strong>果粉之家</strong>
+          <small>iPhone 起售價資料庫</small>
         </span>
       </a>
       <button class="menu-toggle" id="menu-toggle" aria-label="開啟導覽" aria-expanded="false">
         <span></span><span></span>
       </button>
       <div class="nav-links" id="nav-links">
-        <a href="#universe">Apple 宇宙</a>
+        <a href="#brand-story">品牌故事</a>
         <a href="#explorer">機型圖鑑</a>
         <a href="#trend">價格走勢</a>
         <a href="#milestones">重要節點</a>
         <a href="#advice">選購指南</a>
       </div>
       <div class="nav-actions">
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="切換亮色／暗色模式">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切換深色／淺色模式">
           <span class="theme-icon" aria-hidden="true"></span>
         </button>
-        <a class="nav-cta" href="#explorer">開始探索</a>
+        <a class="nav-cta" href="#explorer">瀏覽圖鑑</a>
       </div>
     </div>
   </nav>
 
   <header class="hero" id="top">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="hero-aurora" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div class="hero-kicker reveal">
-          <span class="live-dot"></span>
-          <span id="hero-kicker-label">2013–2026 · 14 YEARS OF iPHONE</span>
-        </div>
-        <h1 id="site-title" class="reveal">每一代 iPhone，<br><span>價格與設計的進化史</span></h1>
-        <p class="subtitle reveal" id="site-subtitle">從 iPhone 5s 到摺疊 iPhone Duo，收藏每年首發價格、代表機型與產品設計的關鍵轉折。</p>
-        <div class="hero-actions reveal">
+        <p class="hero-kicker" id="hero-kicker-label">2013 起 · iPhone 起售價資料庫</p>
+        <h1 id="site-title">每一代 iPhone，<br><span>價格與設計的進化史</span></h1>
+        <p class="subtitle" id="site-subtitle">從 iPhone 5s 到摺疊 iPhone Duo，對照美國、香港與中國大陸的每年首發價格、代表機型與設計轉折。</p>
+        <div class="hero-actions">
           <a class="button button-primary" href="#explorer">進入機型圖鑑</a>
-          <button class="button button-ghost" id="hero-compare" type="button">隨機比一比</button>
-          <a class="button button-quiet" href="#trend">查看價格走勢</a>
+          <button class="button button-secondary" id="hero-compare" type="button">隨機比一比</button>
+          <a class="button button-link" href="#trend">查看價格走勢</a>
         </div>
-        <div class="hero-meta reveal">
-          <span id="site-updated">更新日期：2026-09-20</span>
-          <span class="meta-dot"></span>
+        <p class="hero-meta">
+          <span id="site-updated">更新日期：2026-11-14</span>
+          <span class="meta-dot">·</span>
           <span id="site-count">14 年 · 50 款代表機型</span>
-          <span class="meta-dot"></span>
+          <span class="meta-dot">·</span>
           <span>Apple 官網更新時自動同步</span>
-        </div>
+        </p>
       </div>
 
-      <div class="hero-stage reveal" aria-label="Apple 產品視覺展示">
-        <div class="stage-orbit orbit-one" aria-hidden="true"></div>
-        <div class="stage-orbit orbit-two" aria-hidden="true"></div>
-        <figure class="stage-card stage-card-main">
-          <img src="assets/iphone-17-family.jpg" alt="iPhone 17、iPhone Air、iPhone 17 Pro 與 iPhone 17 Pro Max 產品合照">
-          <figcaption>
-            <span>2025 / 2026 LINEUP</span>
-            <strong>Thin. Bold. Foldable.</strong>
-          </figcaption>
-        </figure>
-        <figure class="stage-card stage-card-vision">
-          <img src="assets/apple-vision-pro.jpg" alt="Apple Vision Pro 空間運算裝置">
-          <figcaption>Apple Vision Pro</figcaption>
-        </figure>
-        <figure class="stage-card stage-card-watch">
-          <img src="assets/apple-watch.png" alt="Apple Watch Series 10">
-          <figcaption>Apple Watch</figcaption>
-        </figure>
-        <div class="stage-chip"><span>1999</span><small>iPhone Duo USD</small></div>
-      </div>
+      <figure class="hero-media">
+        <img src="assets/iphone-17-family.jpg" alt="iPhone 17、iPhone Air、iPhone 17 Pro 與 iPhone 17 Pro Max 產品合照">
+        <figcaption>2013 起 · 美國、香港、中國大陸三地首發價</figcaption>
+      </figure>
     </div>
-    <a class="hero-scroll" href="#universe" aria-label="向下捲動">
-      <span></span>
-    </a>
   </header>
 
   <main id="main">
     <section class="stats-wrap wrap" aria-label="統計摘要">
       <div class="stats">
-        <article class="stat reveal">
-          <span class="stat-icon">◷</span>
-          <div><small>涵蓋年份</small><strong id="stat-span">2013–2026</strong></div>
+        <article class="stat">
+          <small>涵蓋年份</small>
+          <strong id="stat-span">2013–2026</strong>
         </article>
-        <article class="stat reveal">
-          <span class="stat-icon">↓</span>
-          <div><small>入門款最低起售</small><strong id="stat-lowest">$399</strong></div>
+        <article class="stat">
+          <small>入門款最低起售</small>
+          <strong id="stat-lowest">$399</strong>
         </article>
-        <article class="stat reveal">
-          <span class="stat-icon">↑</span>
-          <div><small>入門款最高起售</small><strong id="stat-highest">$799</strong></div>
+        <article class="stat">
+          <small>入門款最高起售</small>
+          <strong id="stat-highest">$799</strong>
         </article>
-        <article class="stat reveal">
-          <span class="stat-icon">◎</span>
-          <div><small>最新入門起售</small><strong id="stat-now">$699</strong></div>
+        <article class="stat">
+          <small>最新入門起售</small>
+          <strong id="stat-now">$699</strong>
         </article>
       </div>
     </section>
 
-    <section class="wrap section" id="universe">
-      <div class="section-head reveal">
+    <section class="wrap section" id="brand-story">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">THE APPLE UNIVERSE</span>
-          <h2>設計、人物與空間運算</h2>
+          <span class="eyebrow">品牌故事</span>
+          <h2>從總部到產品，認識 Apple 的設計脈絡</h2>
         </div>
         <p>不只價格。從 Apple Park、iPhone、Watch 到 Vision Pro，理解每個產品如何形塑一代人的科技記憶。</p>
       </div>
 
-      <div class="universe-grid">
-        <article class="story-card story-card-wide reveal">
-          <img src="assets/apple-park.jpg" alt="Apple Park 航拍景觀" loading="lazy">
-          <div class="story-overlay"></div>
-          <div class="story-content">
-            <span class="story-tag">CUPERTINO</span>
+      <div class="story-grid">
+        <article class="story-card">
+          <figure class="story-media">
+            <img src="assets/apple-park.jpg" alt="Apple Park 航拍景觀" loading="lazy">
+          </figure>
+          <div class="story-body">
+            <span class="story-tag">總部</span>
             <h3>Apple Park</h3>
             <p>一座以無限循環為概念的總部，也象徵 Apple 對整合設計、能源與細節的執念。</p>
           </div>
         </article>
 
-        <article class="story-card reveal">
-          <img src="assets/iphone-17-family.jpg" alt="iPhone 17 系列產品" loading="lazy">
-          <div class="story-overlay"></div>
-          <div class="story-content">
-            <span class="story-tag">PRODUCTS</span>
+        <article class="story-card">
+          <figure class="story-media">
+            <img src="assets/iphone-17-family.jpg" alt="iPhone 17 系列產品" loading="lazy">
+          </figure>
+          <div class="story-body">
+            <span class="story-tag">產品線</span>
             <h3>從單一 iPhone 到完整家族</h3>
             <p>Pro、Plus、mini、e、Air 與 Duo，價格帶與使用情境持續分化。</p>
           </div>
         </article>
 
-        <article class="story-card reveal">
-          <img src="assets/apple-vision-pro.jpg" alt="Apple Vision Pro 產品照片" loading="lazy">
-          <div class="story-overlay"></div>
-          <div class="story-content">
-            <span class="story-tag">SPATIAL</span>
+        <article class="story-card">
+          <figure class="story-media">
+            <img src="assets/apple-vision-pro.jpg" alt="Apple Vision Pro 產品照片" loading="lazy">
+          </figure>
+          <div class="story-body">
+            <span class="story-tag">空間運算</span>
             <h3>Vision Pro</h3>
             <p>Apple 將螢幕帶離手機邊界，重新定義空間運算與沉浸式內容。</p>
           </div>
         </article>
 
-        <article class="story-card story-card-portrait reveal">
-          <img src="assets/steve-jobs.jpg" alt="Steve Jobs 肖像" loading="lazy">
-          <div class="story-overlay"></div>
-          <div class="story-content">
-            <span class="story-tag">FOUNDER</span>
+        <article class="story-card">
+          <figure class="story-media">
+            <img src="assets/steve-jobs.jpg" alt="Steve Jobs 肖像" loading="lazy">
+          </figure>
+          <div class="story-body">
+            <span class="story-tag">創辦人</span>
             <h3>Steve Jobs</h3>
             <p>以「站在科技與人文交會處」奠定 Apple 的產品哲學，也影響第一代 iPhone 的極簡方向。</p>
           </div>
         </article>
 
-        <article class="story-card story-card-portrait reveal">
-          <img src="assets/tim-cook.jpg" alt="Tim Cook 肖像" loading="lazy">
-          <div class="story-overlay"></div>
-          <div class="story-content">
-            <span class="story-tag">CEO</span>
+        <article class="story-card">
+          <figure class="story-media">
+            <img src="assets/tim-cook.jpg" alt="Tim Cook 肖像" loading="lazy">
+          </figure>
+          <div class="story-body">
+            <span class="story-tag">執行長</span>
             <h3>Tim Cook</h3>
             <p>在供應鏈、服務、Apple Silicon 與隱私治理上擴張生態系，推動 iPhone 進入成熟期。</p>
           </div>
         </article>
 
-        <article class="story-card reveal">
-          <img src="assets/apple-watch.png" alt="Apple Watch Series 10" loading="lazy">
-          <div class="story-overlay"></div>
-          <div class="story-content">
-            <span class="story-tag">WEARABLE</span>
+        <article class="story-card">
+          <figure class="story-media">
+            <img src="assets/apple-watch.png" alt="Apple Watch Series 10" loading="lazy">
+          </figure>
+          <div class="story-body">
+            <span class="story-tag">穿戴裝置</span>
             <h3>Apple Watch</h3>
             <p>從配件走向健康與運動平台，是 iPhone 生態最重要的隨身節點之一。</p>
           </div>
@@ -193,15 +174,15 @@
     </section>
 
     <section class="wrap section" id="explorer">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">PRICE & DEVICE EXPLORER</span>
-          <h2>歷年 iPhone 機型圖鑑</h2>
+          <span class="eyebrow">機型圖鑑</span>
+          <h2>歷年 iPhone 起售價一覽</h2>
         </div>
         <p>每台手機都使用可追溯來源的真實產品圖；Plus／Max 以尺寸比例呈現，並保留鏡頭排列與世代差異。</p>
       </div>
 
-      <div class="explorer-toolbar reveal">
+      <div class="explorer-toolbar">
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
           <input id="search-input" type="search" placeholder="搜尋 iPhone、年份或價格…" autocomplete="off">
@@ -225,7 +206,7 @@
         </div>
       </div>
 
-      <div class="explorer-summary reveal">
+      <div class="explorer-summary">
         <span id="result-count">顯示 50 款機型</span>
         <button class="text-button" id="clear-filters" type="button">清除篩選</button>
       </div>
@@ -250,14 +231,14 @@
     </section>
 
     <section class="wrap section" id="trend">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">PRICE EVOLUTION</span>
+          <span class="eyebrow">價格走勢</span>
           <h2>起售價格走勢</h2>
         </div>
         <p>每年「最便宜新款」的美元起售價。將滑鼠移到節點上，可查看該年度資訊。</p>
       </div>
-      <div class="card chart-card reveal">
+      <div class="card chart-card">
         <div class="chart-legend">
           <span><i class="legend-dot"></i> 當年度入門款起售價</span>
           <strong id="chart-delta">14 年價格變化</strong>
@@ -270,23 +251,23 @@
     </section>
 
     <section class="wrap section" id="milestones">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">KEY MOMENTS</span>
-          <h2>重要節點</h2>
+          <span class="eyebrow">重要節點</span>
+          <h2>改變 iPhone 定位的時刻</h2>
         </div>
         <p>真正改變 iPhone 定位與價格結構的時刻。</p>
       </div>
-      <div class="card timeline-card reveal">
+      <div class="card timeline-card">
         <ul class="timeline" id="milestone-list"></ul>
       </div>
     </section>
 
     <section class="wrap section" id="advice">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">BUYING GUIDE</span>
-          <h2>選購建議</h2>
+          <span class="eyebrow">選購指南</span>
+          <h2>用預算與需求，快速縮小範圍</h2>
         </div>
         <p>用預算、尺寸、相機與使用情境，快速縮小選擇範圍。</p>
       </div>
@@ -294,7 +275,7 @@
     </section>
 
     <section class="wrap section notice-section">
-      <div class="notice reveal">
+      <div class="notice">
         <strong>資料方法：</strong>價格以各年 Apple 官方首發、最低容量配置的全款零售價為準；美元、港幣與人民幣分別對應美國、香港及中國大陸官網首發價。2013–2016 年美國市場曾以合約價宣傳，本網站統一換算為全款價。自動監測只會把三地官方都能確認的新機型寫入資料，既有歷史首發價不會被後續零售價或促銷價覆蓋。
       </div>
     </section>
@@ -302,11 +283,9 @@
 
   <footer>
     <div class="wrap footer-grid">
-      <div>
-        <a class="brand footer-brand" href="#top">
-          <span class="brand-mark" aria-hidden="true"><i></i></span>
-          <span class="brand-copy"><strong>iPhone Price Archive</strong><small>Independent fan project</small></span>
-        </a>
+      <div class="footer-brand">
+        <strong>果粉之家</strong>
+        <small>iPhone 起售價資料庫</small>
         <p>非 Apple 官方網站。產品名稱與商標屬 Apple Inc. 所有；影像授權與來源請見 <a href="CREDITS.md">CREDITS.md</a>。</p>
       </div>
       <div class="footer-links">

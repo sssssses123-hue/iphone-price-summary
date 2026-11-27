@@ -1,5 +1,5 @@
 // ============================================================
-//  app.js — iPhone Price Archive 互動與視覺渲染
+//  app.js — 果粉之家 互動與視覺渲染
 // ============================================================
 
 (function () {
@@ -82,7 +82,6 @@
     var src = DEVICE_IMAGES[record.name] || "assets/iphone-17-family.jpg";
     var sizeClass = getDeviceSizeClass(record.name);
     return '<figure class="device-image-frame">' +
-      '<span class="product-image-label">Product image</span>' +
       '<img class="device-image ' + sizeClass + '" src="' + escapeHtml(src) + '" alt="' + escapeHtml(record.name + " 真實產品圖") + '" loading="lazy" decoding="async">' +
       '</figure>';
   }
@@ -92,7 +91,7 @@
     var lastYear = Math.max(dataYears.length ? Math.max.apply(null, dataYears) : firstYear, new Date().getFullYear());
     var yearRange = firstYear + "–" + lastYear;
     var yearCount = lastYear - firstYear + 1;
-    document.title = yearRange + " iPhone 匯總｜" + (SITE.title || "iPhone Price Archive");
+    document.title = yearRange + " iPhone 匯總｜" + (SITE.title || "果粉之家");
 
     var heroTitle = byId("site-title");
     if (heroTitle) {
@@ -101,12 +100,12 @@
     }
     setText("site-subtitle", SITE.subtitle || "從第一代到最新機型，收藏每一年的價格與設計轉折。");
     setText("site-updated", "更新日期：" + (SITE.updated || ""));
-    setText("hero-kicker-label", yearRange + " · " + yearCount + " YEARS OF iPHONE");
+    setText("hero-kicker-label", yearRange + " · 共 " + yearCount + " 年");
     setText("site-count", yearCount + " 年 · " + records.length + " 款代表機型");
 
     var description = "追蹤 " + yearRange + " 每一代 iPhone 的美國、香港與中國大陸首發起售價、外觀辨識、重要節點與選購建議。";
     setMetaContent('meta[name="description"]', description);
-    setMetaContent('meta[property="og:title"]', yearRange + " iPhone 匯總｜" + (SITE.title || "iPhone Price Archive"));
+    setMetaContent('meta[property="og:title"]', yearRange + " iPhone 匯總｜" + (SITE.title || "果粉之家"));
     setMetaContent('meta[property="og:description"]', description);
 
     if (!DATA.length) return;
@@ -215,7 +214,7 @@
     content.innerHTML =
       '<div class="modal-hero">' +
         '<div class="modal-device">' + renderDeviceImage(item) + '</div>' +
-        '<div><span class="modal-kicker">' + item.year + ' · LAUNCH PRICE</span>' +
+        '<div><span class="modal-kicker">' + item.year + ' 年 · 首發價</span>' +
         '<h2 id="modal-title">' + escapeHtml(item.name) + '</h2>' +
         '<div class="modal-price">' + usd(item.usd) + '</div>' +
         '<div class="modal-cny">HK ' + hkd(item.hkd) + ' · CN ' + cny(item.cny) + ' · ' + item.gb + 'GB 起</div>' +
@@ -283,7 +282,7 @@
       ["當年度入門款", function (item) { return usd(item.cheapestUsd); }],
       ["年度重點", function (item) { return item.note; }]
     ];
-    content.innerHTML = '<span class="modal-kicker">SIDE BY SIDE</span><h2 id="modal-title">iPhone 規格比較</h2>' +
+    content.innerHTML = '<span class="modal-kicker">規格比較</span><h2 id="modal-title">iPhone 規格比較</h2>' +
       '<table class="compare-table"><thead><tr><th>項目</th>' + items.map(function (item) { return '<th>' + escapeHtml(item.name) + '</th>'; }).join("") + '</tr></thead><tbody>' +
       rows.map(function (row) {
         return '<tr><th>' + row[0] + '</th>' + items.map(function (item) { return '<td>' + escapeHtml(row[1](item)) + '</td>'; }).join("") + '</tr>';
@@ -319,7 +318,7 @@
     var yearHtml = points.map(function (point) { return '<text class="year" x="' + point.x.toFixed(1) + '" y="' + (padT + innerH + 28).toFixed(1) + '" text-anchor="middle">' + point.year + '</text>'; }).join("");
 
     box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="歷年起售價格走勢">' +
-      '<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5c9dff" stop-opacity="0.42"/><stop offset="100%" stop-color="#5c9dff" stop-opacity="0.02"/></linearGradient></defs>' +
+      '<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0071e3" stop-opacity="0.18"/><stop offset="100%" stop-color="#0071e3" stop-opacity="0.02"/></linearGradient></defs>' +
       gridHtml + '<path class="area" d="' + area + '"/><path class="line" d="' + line + '"/>' + dotsHtml + valHtml + yearHtml + '</svg>';
 
     var tooltip = byId("chart-tooltip");
@@ -366,15 +365,15 @@
   function initTheme() {
     var saved = null;
     try { saved = window.localStorage.getItem(STORAGE_THEME); } catch (error) { saved = null; }
-    if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
   }
 
   function toggleTheme() {
-    var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     if (next === "dark") {
-      document.documentElement.removeAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "dark");
     } else {
-      document.documentElement.setAttribute("data-theme", "light");
+      document.documentElement.removeAttribute("data-theme");
     }
     try { window.localStorage.setItem(STORAGE_THEME, next); } catch (error) { /* ignore */ }
   }

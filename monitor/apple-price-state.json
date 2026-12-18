@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "lastChangedAt": "2026-10-17T07:02:59.473Z",
+  "lastChangedAt": "2026-12-18T08:31:31.571Z",
   "sources": {
     "us": "https://www.apple.com/shop/buy-iphone",
     "hk": "https://www.apple.com/hk/shop/buy-iphone",
@@ -37,7 +37,7 @@
       },
       {
         "title": "iPhone 18 Pro & iPhone 18 Pro Max",
-        "eyebrow": "NEW",
+        "eyebrow": "",
         "price": 1199,
         "currency": "USD",
         "modelNames": [
@@ -56,7 +56,7 @@
       },
       {
         "title": "iPhone Duo",
-        "eyebrow": "NEW",
+        "eyebrow": "",
         "price": 1999,
         "currency": "USD",
         "modelNames": [
@@ -94,7 +94,7 @@
       },
       {
         "title": "iPhone 18 Pro & iPhone 18 Pro Max",
-        "eyebrow": "NEW",
+        "eyebrow": "",
         "price": 10499,
         "currency": "HKD",
         "modelNames": [
@@ -113,7 +113,7 @@
       },
       {
         "title": "iPhone Duo",
-        "eyebrow": "NEW",
+        "eyebrow": "",
         "price": 17499,
         "currency": "HKD",
         "modelNames": [
@@ -151,7 +151,7 @@
       },
       {
         "title": "iPhone 18 Pro 和 iPhone 18 Pro Max",
-        "eyebrow": "新款",
+        "eyebrow": "",
         "price": 9999,
         "currency": "CNY",
         "modelNames": [
@@ -170,7 +170,7 @@
       },
       {
         "title": "iPhone Duo",
-        "eyebrow": "新款",
+        "eyebrow": "",
         "price": 15999,
         "currency": "CNY",
         "modelNames": [
